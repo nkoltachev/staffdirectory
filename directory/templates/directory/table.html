@@ -1,0 +1,29 @@
+<div class="table-container">
+    <table>
+        <caption class="visually-hidden">{{ caption }} directory</caption>
+        <thead><tr>{% for column in table.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+        <tbody>
+            {% for entry in table.entries %}
+            <tr data-href="{{ entry.url }}">
+                {% for cell in entry.cells %}
+                <td>
+                    {% if forloop.first %}
+                    <a class="record-link" href="{{ entry.url }}">{{ cell.value|default_if_none:"" }}</a>
+                    {% elif cell.links %}
+                    {% for link in cell.links %}<a class="record-link" href="{{ link.url }}">{{ link.label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+                    {% elif cell.field == "room" and entry.room_url %}
+                    <a class="record-link" href="{{ entry.room_url }}">{{ cell.value|default_if_none:"" }}</a>
+                    {% elif cell.field == "department" and entry.department_url %}
+                    <a class="record-link" href="{{ entry.department_url }}">{{ cell.value|default_if_none:"" }}</a>
+                    {% else %}{{ cell.value|default_if_none:"" }}{% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="{{ table.columns|length }}" class="empty">
+                {% if query %}No matching {{ caption|lower }}. Try another search.{% else %}No {{ caption|lower }} yet.{% endif %}
+            </td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

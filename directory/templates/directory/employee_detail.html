@@ -1,0 +1,15 @@
+{% extends "directory/base.html" %}
+{% block content %}
+<a class="back-link" href="{% url 'directory:employees' %}">Back to employees</a>
+<header>
+    <p class="eyebrow">EMPLOYEE</p>
+    <h1>{{ title }}</h1>
+</header>
+<dl class="details">
+    <div><dt>First name</dt><dd>{{ employee.first_name }}</dd></div>
+    <div><dt>Last name</dt><dd>{{ employee.last_name }}</dd></div>
+    <div><dt>Department</dt><dd><a href="{% url 'directory:departments_detail' employee.department_id %}">{{ employee.department }}</a></dd></div>
+    <div><dt>Room</dt><dd><a href="{% url 'directory:rooms_detail' employee.room_id %}">{{ employee.room }}</a></dd></div>
+    <div><dt>Phone</dt><dd>{{ employee.phone }}</dd></div>
+</dl>
+{% endblock %}

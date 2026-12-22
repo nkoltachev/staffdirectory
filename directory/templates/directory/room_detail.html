@@ -1,0 +1,21 @@
+{% extends "directory/base.html" %}
+{% block content %}
+<a class="back-link" href="{% url 'directory:rooms' %}">Back to rooms</a>
+<header>
+    <p class="eyebrow">ROOM</p>
+    <h1>{{ title }}</h1>
+</header>
+<dl class="details">
+    <div><dt>Name</dt><dd>{{ room.name }}</dd></div>
+</dl>
+<section class="related" aria-labelledby="departments-heading">
+    <h2 id="departments-heading">Departments in this room</h2>
+    <p class="count">{{ department_table.rows|length }} department{{ department_table.rows|length|pluralize }}</p>
+    {% include "directory/table.html" with table=department_table caption="Departments" %}
+</section>
+<section class="related" aria-labelledby="employees-heading">
+    <h2 id="employees-heading">Employees in this room</h2>
+    <p class="count">{{ employee_table.rows|length }} employee{{ employee_table.rows|length|pluralize }}</p>
+    {% include "directory/table.html" with table=employee_table caption="Employees" %}
+</section>
+{% endblock %}

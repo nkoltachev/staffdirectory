@@ -1,0 +1,22 @@
+{% extends "directory/base.html" %}
+{% load static %}
+{% block scripts %}<script src="{% static 'directory/search.js' %}" defer></script>{% endblock %}
+{% block content %}
+            <header>
+                <p class="eyebrow">STAFF DIRECTORY</p>
+                <h1>{{ title }}</h1>
+                <p>Browse the directory or search to find what you need.</p>
+            </header>
+            <form method="get" role="search" id="search-form">
+                <label for="search">Search {{ title|lower }}</label>
+                <div class="search-controls">
+                    <input type="search" id="search" name="q" value="{{ query }}" placeholder="Search {{ title|lower }}..." autocomplete="off">
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+            <p id="search-error" role="alert" hidden></p>
+            <section id="results" aria-label="{{ title }} results" aria-live="polite">
+                <p class="count">{{ rows|length }} result{{ rows|length|pluralize }}</p>
+                {% include "directory/table.html" with caption=title %}
+            </section>
+{% endblock %}

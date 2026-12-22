@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | Staff directory</title>
+    <link rel="stylesheet" href="{% static 'directory/style.css' %}">
+    <script src="{% static 'directory/navigation.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+    <div class="layout">
+        <aside>
+            <a class="brand" href="{% url 'directory:employees' %}">Staff directory</a>
+            <p class="tagline">People and places, connected.</p>
+            <nav aria-label="Directory">
+                <a href="{% url 'directory:employees' %}" {% if section == 'employees' %}aria-current="page"{% endif %}>Employees</a>
+                <a href="{% url 'directory:departments' %}" {% if section == 'departments' %}aria-current="page"{% endif %}>Departments</a>
+                <a href="{% url 'directory:rooms' %}" {% if section == 'rooms' %}aria-current="page"{% endif %}>Rooms</a>
+            </nav>
+        </aside>
+        <main>{% block content %}{% endblock %}</main>
+    </div>
+</body>
+</html>
